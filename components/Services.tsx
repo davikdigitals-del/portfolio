@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Palette, Code2, ShoppingCart } from "lucide-react";
+import GoogleAdsIcon from "@/components/GoogleAdsIcon";
 
 const services = [
   {
@@ -22,6 +23,13 @@ const services = [
     description: "Complete online stores that drive sales and deliver great shopping experiences.",
     gradient: "from-purple-400 to-pink-400",
     link: "/services/ecommerce",
+  },
+  {
+    icon: GoogleAdsIcon,
+    title: "Google Ads",
+    description: "Targeted Google Ads campaigns designed to reach the right customers and grow your business.",
+    gradient: "from-amber-400 to-orange-400",
+    link: "/services/google-ads",
   },
 ];
 

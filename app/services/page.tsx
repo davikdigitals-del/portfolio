@@ -1,10 +1,11 @@
 import CTASection from "@/components/CTASection";
 import ServiceCard from "@/components/ServiceCard";
+import GoogleAdsIcon from "@/components/GoogleAdsIcon";
 import { Palette, Code2, ShoppingCart, FileText, Layers, Wrench } from "lucide-react";
 
 export const metadata = {
   title: "Services | Professional Website Design & Development",
-  description: "Professional website design and development services to help your business succeed online. Custom websites, e-commerce, landing pages, and web applications.",
+  description: "Professional website design, development, and Google Ads services to help your business succeed online.",
 };
 
 const services = [
@@ -43,6 +44,12 @@ const services = [
     title: "Website Maintenance",
     description: "Ongoing support and maintenance to keep your website running smoothly.",
     link: "/services/website-maintenance",
+  },
+  {
+    icon: GoogleAdsIcon,
+    title: "Google Ads",
+    description: "Reach customers actively searching for your services with focused Google Ads campaigns.",
+    link: "/services/google-ads",
   },
 ];
 

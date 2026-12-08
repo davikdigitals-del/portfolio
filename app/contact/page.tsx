@@ -27,6 +27,28 @@ const socialLinks = [
     ),
   },
   {
+    name: "Instagram",
+    url: "https://www.instagram.com/gbengajosephajibola?evlk=MXFjNHc4MGM2M3J2aA==",
+    color: "from-fuchsia-500 to-pink-500",
+    hoverColor: "hover:from-fuchsia-600 hover:to-pink-600",
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2zm0 2C5.7 4 4 5.7 4 7.8v8.4c0 2.1 1.7 3.8 3.8 3.8h8.4c2.1 0 3.8-1.7 3.8-3.8V7.8c0-2.1-1.7-3.8-3.8-3.8H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Facebook",
+    url: "https://www.facebook.com/share/1GG3VuLrwd/",
+    color: "from-blue-600 to-blue-700",
+    hoverColor: "hover:from-blue-700 hover:to-blue-800",
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.026 1.792-4.698 4.533-4.698 1.312 0 2.686.235 2.686.235V7.9h-1.513c-1.491 0-1.956.93-1.956 1.885v2.288h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073z" />
+      </svg>
+    ),
+  },
+  {
     name: "Google My Business",
     url: "https://share.google/aXjcfG6DMAOnPqXk4",
     color: "from-blue-500 to-green-500",
@@ -63,7 +85,7 @@ export default function Contact() {
     setStatus("sending");
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/gbengajosephajibola@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/davikdigitals@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
