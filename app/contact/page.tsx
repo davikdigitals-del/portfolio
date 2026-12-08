@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import { Mail, MapPin, Send, ExternalLink } from "lucide-react";
 
 const socialLinks = [
@@ -72,10 +73,48 @@ const socialLinks = [
   },
 ];
 
+const serviceOptions = [
+  "Website Design",
+  "Website Development",
+  "E-Commerce",
+  "Landing Pages",
+  "Web Applications",
+  "Website Maintenance",
+  "Google Ads Management",
+];
+
+const goalOptions = [
+  "Generate more leads or enquiries",
+  "Increase online sales",
+  "Get more calls or bookings",
+  "Improve website conversions",
+  "Reach local customers",
+  "Build brand awareness",
+];
+
+const googleAdsPackages = [
+  { name: "Flight Starter", price: "$199/month", detail: "For small businesses starting with Google Ads." },
+  { name: "Business Flight", price: "$399/month", detail: "For growing businesses looking for consistent enquiries." },
+  { name: "Business Flight Pro", price: "$699/month", detail: "For established businesses ready to scale campaigns." },
+  { name: "Help me choose", price: "", detail: "I would like advice on the best fit for my goals." },
+];
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    name: string;
+    email: string;
+    services: string[];
+    goals: string[];
+    googleAdsPackage: string;
+    timeline: string;
+    message: string;
+  }>({
     name: "",
     email: "",
+    services: [],
+    goals: [],
+    googleAdsPackage: "",
+    timeline: "Flexible",
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -94,6 +133,12 @@ export default function Contact() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          services: formData.services.join(", ") || "Not selected",
+          goals: formData.goals.join(", ") || "Not selected",
+          googleAdsPackage: formData.services.includes("Google Ads Management")
+            ? formData.googleAdsPackage || "Not selected"
+            : "Not applicable",
+          timeline: formData.timeline,
           message: formData.message,
           _subject: `New message from ${formData.name} — Portfolio`,
           _captcha: "false",
@@ -102,7 +147,7 @@ export default function Contact() {
 
       if (res.ok) {
         setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", services: [], goals: [], googleAdsPackage: "", timeline: "Flexible", message: "" });
         setTimeout(() => setStatus("idle"), 4000);
       } else {
         setStatus("error");
@@ -114,8 +159,23 @@ export default function Contact() {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const toggleSelection = (field: "services" | "goals", value: string) => {
+    setFormData((current) => {
+      const isSelected = current[field].includes(value);
+      return {
+        ...current,
+        [field]: isSelected
+          ? current[field].filter((item) => item !== value)
+          : [...current[field], value],
+        ...(field === "services" && value === "Google Ads Management" && isSelected
+          ? { googleAdsPackage: "" }
+          : {}),
+      };
+    });
   };
 
   return (
@@ -167,8 +227,83 @@ export default function Contact() {
                     placeholder="your@email.com"
                   />
                 </div>
+                <fieldset>
+                  <legend className="mb-3 text-sm font-medium text-slate-700">Which services are you interested in? <span className="font-normal text-slate-500">Choose all that apply</span></legend>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {serviceOptions.map((service) => (
+                      <label key={service} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white/40 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-white/70">
+                        <input
+                          type="checkbox"
+                          checked={formData.services.includes(service)}
+                          onChange={() => toggleSelection("services", service)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                        />
+                        <span>{service}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                {formData.services.includes("Google Ads Management") && (
+                  <fieldset>
+                    <legend className="mb-3 text-sm font-medium text-slate-700">Choose a Google Ads package <span className="font-normal text-slate-500">Optional</span></legend>
+                    <div className="space-y-2">
+                      {googleAdsPackages.map((packageOption) => (
+                        <label key={packageOption.name} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white/40 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-white/70">
+                          <input
+                            type="radio"
+                            name="googleAdsPackage"
+                            value={packageOption.name}
+                            checked={formData.googleAdsPackage === packageOption.name}
+                            onChange={(e) => setFormData({ ...formData, googleAdsPackage: e.target.value })}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                          />
+                          <span>
+                            <span className="block font-semibold text-slate-900">
+                              {packageOption.name}{packageOption.price ? ` · ${packageOption.price}` : ""}
+                            </span>
+                            <span className="mt-1 block text-slate-600">{packageOption.detail}</span>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                    <Link href="/services/google-ads/packages" className="mt-3 inline-flex text-sm font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900">
+                      Compare package features and ad budgets
+                    </Link>
+                  </fieldset>
+                )}
+                <fieldset>
+                  <legend className="mb-3 text-sm font-medium text-slate-700">What would you like to achieve? <span className="font-normal text-slate-500">Choose all that apply</span></legend>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {goalOptions.map((goal) => (
+                      <label key={goal} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white/40 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-white/70">
+                        <input
+                          type="checkbox"
+                          checked={formData.goals.includes(goal)}
+                          onChange={() => toggleSelection("goals", goal)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                        />
+                        <span>{goal}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">Message</label>
+                  <label htmlFor="timeline" className="mb-2 block text-sm font-medium text-slate-700">When would you like to get started?</label>
+                  <select
+                    id="timeline"
+                    name="timeline"
+                    value={formData.timeline}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-slate-200 bg-white/60 px-4 py-3 outline-none transition focus:border-transparent focus:ring-2 focus:ring-blue-400"
+                  >
+                    <option>As soon as possible</option>
+                    <option>Within a month</option>
+                    <option>In 1-3 months</option>
+                    <option>Flexible</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">Project details</label>
                   <textarea
                     id="message"
                     name="message"
@@ -177,7 +312,7 @@ export default function Contact() {
                     required
                     rows={6}
                     className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent outline-none transition resize-none bg-white/60 backdrop-blur-sm"
-                    placeholder="Tell me about your project..."
+                    placeholder="Tell me about your business, what you need, and any important details..."
                   />
                 </div>
                 <button

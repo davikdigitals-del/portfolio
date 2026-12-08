@@ -4,8 +4,8 @@ import CTASection from "@/components/CTASection";
 import { CheckCircle2, Award } from "lucide-react";
 
 export const metadata = {
-  title: "About Me | Ajibola Gbenga Joseph - Website Designer & Developer",
-  description: "Learn more about Ajibola Gbenga Joseph, a professional website designer and developer with 5+ years of experience creating beautiful, functional websites for businesses worldwide.",
+  title: "About Me | Ajibola Gbenga Joseph - Web Designer & Google Ads Manager",
+  description: "Meet Ajibola Gbenga Joseph, a website designer and developer who also manages Google Ads campaigns to help businesses attract customers and grow online.",
 };
 
 const features = [
@@ -13,6 +13,8 @@ const features = [
   "Lightning Fast: Optimized for speed to keep visitors engaged",
   "Mobile Responsive: Perfect experience on all devices",
   "Conversion-Focused: Designed to turn visitors into customers",
+  "Targeted Google Ads: Campaigns reach people actively searching for your services",
+  "Measurable Growth: Conversion tracking and optimization tied to business goals",
 ];
 
 const technologies = [
@@ -40,7 +42,7 @@ export default function About() {
           </div>
           <h1 className="section-title animate-slide-up">About Me</h1>
           <p className="section-subtitle animate-fade-in mt-4">
-            Professional website designer and developer based in Nigeria
+            Website designer, developer, and Google Ads manager based in Nigeria
           </p>
         </div>
       </section>
@@ -60,6 +62,7 @@ export default function About() {
                     src="/me.webp"
                     alt="Ajibola Gbenga Joseph"
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                     priority
                   />
@@ -74,14 +77,16 @@ export default function About() {
                 <p className="text-lg text-slate-700 leading-relaxed">
                   I'm a passionate website designer and developer with over 5 years of experience
                   creating beautiful, functional websites for businesses worldwide. My mission is
-                  to help businesses establish a strong online presence through custom website solutions.
+                  to help businesses establish a strong online presence through custom websites and
+                  Google Ads campaigns planned to attract relevant customers.
                 </p>
               </div>
               <div className="glass-card">
                 <p className="text-lg text-slate-700 leading-relaxed">
                   Every project is unique, and I take the time to understand your business goals,
                   target audience, and specific requirements. I work closely with clients throughout
-                  the entire process, from initial concept to final launch and beyond.
+                  the entire process, from website planning and launch to Google Ads campaign setup
+                  and ongoing optimization.
                 </p>
               </div>
             </div>
@@ -137,8 +142,8 @@ export default function About() {
             <div className="glass-card hover:scale-[1.02] transition-all duration-500">
               <p className="text-lg text-slate-700 leading-relaxed">
                 Whether you need a simple landing page, a complete e-commerce solution, or a
-                custom web application, I deliver solutions that exceed expectations and drive
-                real results.
+                custom web application, I also plan and manage Google Ads campaigns to connect your
+                business with people actively searching for what you offer.
               </p>
             </div>
           </div>

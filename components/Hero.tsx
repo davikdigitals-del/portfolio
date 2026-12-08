@@ -23,8 +23,8 @@ export default function Hero() {
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
-              <span className="block text-slate-900">Website Designer &</span>
-              <span className="block gradient-text mt-2">Developer</span>
+              <span className="block text-slate-900">Website Designer & Developer</span>
+              <span className="block gradient-text mt-2">Google Ads Manager</span>
             </h1>
 
             <div className="glass-card inline-block">
@@ -34,8 +34,8 @@ export default function Hero() {
             </div>
 
             <p className="text-lg text-slate-600 leading-relaxed max-w-xl">
-              I design and build custom websites that look stunning, load instantly, and convert visitors
-              into loyal clients. Delivering premium digital experiences worldwide.
+              I build custom websites and manage Google Ads campaigns that put your business in front of
+              the right customers, attract relevant traffic, and create more opportunities for enquiries and sales.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -78,6 +78,7 @@ export default function Hero() {
                   src="/me.webp"
                   alt="Ajibola Gbenga Joseph - Website Designer & Developer"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                   priority
                 />

@@ -4,8 +4,8 @@ import GoogleAdsIcon from "@/components/GoogleAdsIcon";
 import { Palette, Code2, ShoppingCart, FileText, Layers, Wrench } from "lucide-react";
 
 export const metadata = {
-  title: "Services | Professional Website Design & Development",
-  description: "Professional website design, development, and Google Ads services to help your business succeed online.",
+  title: "Services | Website Design, Development & Google Ads",
+  description: "Website design, web development, and Google Ads management to help businesses attract customers and grow online.",
 };
 
 const services = [
@@ -61,7 +61,7 @@ export default function Services() {
         <div className="container-custom text-center">
           <h1 className="section-title animate-slide-up">Services</h1>
           <p className="section-subtitle animate-fade-in">
-            Professional website design and development services to help your business succeed online
+            Website design, development, and Google Ads management to help your business reach more customers and grow online
           </p>
         </div>
       </section>

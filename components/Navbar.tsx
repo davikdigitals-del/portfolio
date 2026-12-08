@@ -50,6 +50,7 @@ export default function Navbar() {
                     src="/me.webp"
                     alt="Ajibola Gbenga Joseph"
                     fill
+                    sizes="40px"
                     className="object-cover"
                     priority
                   />

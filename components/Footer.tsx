@@ -56,7 +56,7 @@ export default function Footer() {
               </h3>
             </div>
             <p className="text-slate-400 mb-4 leading-relaxed">
-              Professional website designer and developer creating beautiful, functional websites for businesses worldwide.
+              Website design, development, and Google Ads management to help businesses attract customers and grow worldwide.
             </p>
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-sm glass-light px-3 py-2 rounded-xl w-fit">

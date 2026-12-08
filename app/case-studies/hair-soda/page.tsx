@@ -17,6 +17,7 @@ export default function HairSodaCaseStudy() {
           src="/portfolio1.png"
           alt="Hair Soda Salon Website"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

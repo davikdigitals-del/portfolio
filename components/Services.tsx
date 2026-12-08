@@ -27,7 +27,7 @@ const services = [
   {
     icon: GoogleAdsIcon,
     title: "Google Ads",
-    description: "Targeted Google Ads campaigns designed to reach the right customers and grow your business.",
+    description: "Strategic Google Ads setup, management, and optimization to reach customers and grow your business.",
     gradient: "from-amber-400 to-orange-400",
     link: "/services/google-ads",
   },

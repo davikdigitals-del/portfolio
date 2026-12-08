@@ -8,15 +8,13 @@ export default function LoadingSpinner() {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Start fade out after 1.8s
     const fadeTimer = setTimeout(() => {
       setFadeOut(true);
-    }, 1800);
+    }, 400);
 
-    // Fully remove from DOM after fade completes (0.6s transition)
     const removeTimer = setTimeout(() => {
       setVisible(false);
-    }, 2400);
+    }, 1000);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -64,8 +62,8 @@ export default function LoadingSpinner() {
               alt="Ajibola"
               width={80}
               height={80}
+              sizes="80px"
               className="object-cover w-full h-full"
-              priority
             />
           </div>
         </div>

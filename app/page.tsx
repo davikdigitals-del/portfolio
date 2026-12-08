@@ -16,8 +16,8 @@ export default function Home() {
       <RecentWork />
       <Technologies />
       <CTASection
-        title="Ready to Build Your Dream Website?"
-        description="Let's turn your vision into a stunning digital reality that drives results."
+        title="Ready to Grow Your Business Online?"
+        description="From a high-performing website to targeted Google Ads, let's bring the right customers to your business."
         buttonText="Start Your Project"
         buttonLink="/contact"
       />
