@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Send, ExternalLink } from "lucide-react";
 
@@ -117,47 +117,15 @@ export default function Contact() {
     timeline: "Flexible",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/davikdigitals@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          services: formData.services.join(", ") || "Not selected",
-          goals: formData.goals.join(", ") || "Not selected",
-          googleAdsPackage: formData.services.includes("Google Ads Management")
-            ? formData.googleAdsPackage || "Not selected"
-            : "Not applicable",
-          timeline: formData.timeline,
-          message: formData.message,
-          _subject: `New message from ${formData.name} — Portfolio`,
-          _captcha: "false",
-        }),
-      });
-
-      if (res.ok) {
-        setStatus("success");
-        setFormData({ name: "", email: "", services: [], goals: [], googleAdsPackage: "", timeline: "Flexible", message: "" });
-        setTimeout(() => setStatus("idle"), 4000);
-      } else {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 4000);
-      }
-    } catch {
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("submitted") === "1") {
+      setStatus("success");
+      window.history.replaceState({}, "", window.location.pathname);
     }
-  };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -200,7 +168,10 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="glass-card">
               <h2 className="text-2xl font-bold mb-6 text-slate-900">Send a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form action="https://formsubmit.co/davikdigitals@gmail.com" method="POST" className="space-y-5">
+                <input type="hidden" name="_subject" value="New project inquiry from portfolio" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_next" value="https://ajibolagbengajoseph.site/contact?submitted=1" />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">Name</label>
                   <input
@@ -234,6 +205,8 @@ export default function Contact() {
                       <label key={service} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white/40 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-white/70">
                         <input
                           type="checkbox"
+                          name="services[]"
+                          value={service}
                           checked={formData.services.includes(service)}
                           onChange={() => toggleSelection("services", service)}
                           className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
@@ -278,6 +251,8 @@ export default function Contact() {
                       <label key={goal} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white/40 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-white/70">
                         <input
                           type="checkbox"
+                          name="goals[]"
+                          value={goal}
                           checked={formData.goals.includes(goal)}
                           onChange={() => toggleSelection("goals", goal)}
                           className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
@@ -317,32 +292,14 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  disabled={status === "sending"}
                   className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                 >
-                  {status === "sending" ? (
-                    <span className="flex items-center gap-2">
-                      <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                      </svg>
-                      Sending...
-                    </span>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5" />
-                      Send Message
-                    </>
-                  )}
+                  <Send className="w-5 h-5" />
+                  Send Message
                 </button>
                 {status === "success" && (
                   <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl text-center font-medium">
                     ✓ Thank you! I'll get back to you soon.
-                  </div>
-                )}
-                {status === "error" && (
-                  <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-center font-medium">
-                    ✗ Something went wrong. Please try emailing me directly.
                   </div>
                 )}
               </form>
